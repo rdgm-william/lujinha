@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8">
+  <title>Loja</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class ="body">
+
+  <h1>
+    <img src="logo.png" width ="200" height="200"  alt ="logo.png" >
+    
+  </h1>
+
+  <form id="formcadastro">
+    <label for="name">Cliente:</label>
+     <input type="text" id="name"><br><br>
+    <label for="nome">Produto:</label>
+    <input type="text" id="nome" required><br><br>
+
+    <label for="quantidade">Quantidade:</label>
+    <input type="number" id="quantidade" min="1" required><br><br>
+
+    <button type="submit">Adicionar</button><br><br>
+    <button type="button" onclick="window.location.href='listar.html'">Carrinho</button>
+  </form><br>
+
+  <h2 class="h2">Lista de Produtos</h2>
+  <ul id="lista">
+    <li>
+      <img src="camiseta.jpg" alt="Camiseta">
+      <div class="info">
+        <p>Camiseta - R$ 10,90</p>
+        <button onclick="selecionarProduto('Camiseta')">Selecionar</button>
+      </div>
+    </li>
+    <li>
+      <img src="calça.jpg" alt="Calça Jeans">
+      <div class="info">
+        <p>Calça Jeans - R$ 50,00</p>
+        <button onclick="selecionarProduto('Calça Jeans')">Selecionar</button>
+      </div>
+    </li>
+    <li>
+      <img src="tenis.jpg" alt="Tênis">
+      <div class="info">
+        <p>Tênis - R$ 80,99</p>
+        <button onclick="selecionarProduto('Tênis')">Selecionar</button>
+      </div>
+    </li>
+    <li>
+      <img src="bone.jpg" alt="Boné">
+      <div class="info">
+        <p>Boné - R$ 29,90</p>
+        <button onclick="selecionarProduto('Boné')">Selecionar</button>
+      </div>
+    </li>
+    <li>
+      <img src="jaqueta.jpg" alt="Jaqueta">
+      <div class="info">
+        <p>Jaqueta - R$ 120,00</p>
+        <button onclick="selecionarProduto('Jaqueta')">Selecionar</button>
+      </div>
+    </li>
+    <li>
+      <img src="sapato.jpg" alt="Sapato Social">
+      <div class="info">
+        <p>Sapato Social - R$ 150,50</p>
+        <button onclick="selecionarProduto('Sapato Social')">Selecionar</button>
+      </div>
+    </li>
+    <li>
+      <img src="meia.jpg" alt="Meia">
+      <div class="info">
+        <p>Meia - R$ 5,00</p>
+        <button onclick="selecionarProduto('Meia')">Selecionar</button>
+      </div>
+    </li>
+    <li>
+      <img src="vestido.jpg" alt="Vestido longo">
+      <div class="info">
+        <p>Vestido longo - R$ 70,00</p>
+        <button onclick="selecionarProduto('Vestido longo')">Selecionar</button>
+      </div>
+    </li>
+    <li>
+      <img src="saia.jpg" alt="Saia">
+      <div class="info">
+        <p>Saia - R$ 40,00</p>
+        <button onclick="selecionarProduto('Saia')">Selecionar</button>
+      </div>
+    </li>
+    <li>
+      <img src="blusa.jpg" alt="Blusa">
+      <div class="info">
+        <p>Blusa - R$ 25,00</p>
+        <button onclick="selecionarProduto('Blusa')">Selecionar</button>
+      </div>
+    </li>
+    <li>
+      <img src="shorts.jpg" alt="Shorts">
+      <div class="info">
+        <p>Shorts - R$ 30,00</p>
+        <button onclick="selecionarProduto('Shorts')">Selecionar</button>
+      </div>
+    </li>
+    <li>
+      <img src="bermuda.jpg" alt="bermuda">
+      <div class="info">
+        <p>Bermuda - R$ 90,00</p>
+        <button onclick="selecionarProduto('Bermuda')">Selecionar</button>
+      </div>
+    </li>
+    <li>
+      <img src="cinta.jpg" alt="cinta">
+      <div class="info">
+        <p>Cinta - R$ 110,00</p>
+        <button onclick="selecionarProduto('Cinta')">Selecionar</button>
+      </div>
+    </li>
+    <li>
+      <img src="luva.jpg" alt="luva">
+      <div class="info">
+        <p>Luva - R$ 15,00</p>
+        <button onclick="selecionarProduto('Luva')">Selecionar</button>
+      </div>
+    </li>
+    <li>
+      <img src="cachecol.jpg" alt="cachecol">
+      <div class="info">
+        <p>Cachecol - R$ 35,00</p>
+        <button onclick="selecionarProduto('Cachecol')">Selecionar</button>
+      </div>
+    </li>
+    <li>
+      <img src="oculos.jpg" alt="óculos de sol">
+      <div class="info">
+        <p>Óculos de Sol - R$ 200,00</p>
+        <button onclick="selecionarProduto('Óculos de Sol')">Selecionar</button>
+      </div>
+  </ul>
+ 
+
+
+  <script>
+    
+    function selecionarProduto(produto) {
+      document.getElementById('name').value;
+      document.getElementById('nome').value = produto;
+      document.getElementById('quantidade').focus();
+    }
+
+
+    document.getElementById('formcadastro').addEventListener('submit', function(e) {
+      e.preventDefault();
+
+      let name= document.getElementById('name').value.trim();
+      const nome = document.getElementById('nome').value.trim();
+      const quantidade = document.getElementById('quantidade').value;
+      
+      if (nome && quantidade) {
+        let carrinho = JSON.parse(localStorage.getItem('carrinho')) || [];
+        carrinho.push({ name, nome, quantidade });
+        localStorage.setItem('carrinho', JSON.stringify(carrinho));
+
+        alert(`🧺 Cliente:${name} ${quantidade}x ${nome} adicionados ao carrinho!`);
+        document.getElementById('formcadastro').reset();
+      }
+    });
+    
+  </script>
+</body>
+</html>

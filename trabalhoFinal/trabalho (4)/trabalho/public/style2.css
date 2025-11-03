@@ -1,0 +1,64 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+   background-size: cover;
+  font-family: 'Poppins', sans-serif;
+  background-image: url(gif2.gif);
+  margin: 0;
+  padding: 0;
+  text-align: center;
+}
+
+h1 {
+  font-size: 2.3rem;
+  margin-top: 30px;
+  margin-bottom: 25px;
+  text-align: center;
+  color: #ff6600;
+  text-shadow: 0 1px 3px rgba(0,0,0,0.25);
+}
+
+#carrinho-lista {
+  list-style: none;
+  padding-left: 0;
+  background-color: #ffffffd9;
+  border-radius: 10px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+  max-height: 350px;
+  overflow-y: auto;
+  margin-bottom: 30px;
+  backdrop-filter: blur(4px);
+}
+
+#carrinho-lista li {
+  padding: 15px 20px;
+  border-bottom: 1px solid #e0e0e0;
+  font-size: 1.1rem;
+  font-weight: 500;
+}
+
+#carrinho-lista li:last-child {
+  border-bottom: none;
+}
+
+#mensagem-vazio {
+  background-color: #ffffffd9;
+  border-radius: 10px;
+  padding: 20px;
+  font-size: 1.2rem;
+  color: #555;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+  margin-bottom: 30px;
+  backdrop-filter: blur(4px);
+}
+
+button.btn-danger:hover { background-color: #a71d2a; }
+button.btn-secondary:hover { opacity: 0.85; }
+button.btn-success:hover { background-color: #1f7a31; }
+button.btn-primary:hover { background-color: #005fa3; }
+
+

@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8">
+  <title>Loja</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body style="background-image: url(fundo.gif); background-size: auto;">
+
+  <h1>
+    <img src="logo.png" width ="200" height="200"  alt ="logo.png" >
+    
+  </h1>
+
+  <form id="entrega">
+    <label for="name">Cliente:</label>
+     <input type="text" id="name"><br><br>
+    <label for="Telefone">Telefone:</label>
+    <input type="number" id="Telefone:" required><br><br>
+    <label for="bairro">bairro:</label>
+    <input type="text" id="rua" min="1" required><br><br>
+    <label for="rua">rua:</label>
+    <input type="text" id="rua" min="1" required><br><br>
+    <label for="numero">Numero:</label>
+    <input type="number" id="numero" min="1" required><br><br>
+     <label for="Complemento">Complemento:</label>
+    <input type="text" id="Complemento" min="1" required><br><br>
+     <label for="Pagamento">Pagamento</label>
+    <button onclick="pagar()" type="submit">Cartão</button><br><br>
+    <label for="Dinheiro">Se o Pagamento for em Dinheiro, informe precisa de troco e valor:</label>
+    <input type="number" id="din"><br><br>
+    <button onclick="pagar()" type="submit">Dinheiro</button><br><br>
+    <button onclick="pix()" type="submit">Pix</button><br><br>
+  </form>
+  <script>
+
+      function pix(){
+      alert("CHAVE PIX ABAIXO\n111155555555254144");
+    }
+    function pagar(){
+      alert("✅Pedido confirmado\nSeu pedido está sendo separado, avisaremos quando estiver em rota de entrega.\n Obrigado pela preferência❤️");
+    }
+  </script>
+  </body>
+</html>
